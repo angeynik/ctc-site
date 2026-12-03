@@ -34,6 +34,11 @@ const siteUrl = (import.meta.env.VITE_SITE_URL || '').replace(/\/$/, '')
 
 // Структурированные данные строятся из тех же данных, что и страница.
 useHead({
+  // Без этого @unhead при пререндере подставляет свои значения по умолчанию: lang="en" и короткий viewport.
+  htmlAttrs: { lang: 'ru' },
+  meta: [
+    { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' },
+  ],
   script: [
     {
       type: 'application/ld+json',
