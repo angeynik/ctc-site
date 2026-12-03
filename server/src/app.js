@@ -1,5 +1,6 @@
 import { createServer } from 'node:http'
 import { validateLead } from './validate.js'
+import { createStaticHandler } from './static.js'
 
 const MAX_BODY = 16 * 1024
 
@@ -33,10 +34,15 @@ function readBody(req) {
   })
 }
 
-export function normalizePath(pathname) {
+/**
+ * Приводит путь API к виду /api/... — хостинг может подключить приложение по префиксу и не срезать его.
+ * Если приложение раздаёт ещё и сайт (staticDir), пути вне /api/ считаются страницами сайта.
+ */
+export function normalizePath(pathname, { serveSite = false } = {}) {
   const p = pathname.replace(/\/+$/, '') || '/'
   const i = p.indexOf('/api/')
   if (i >= 0) return p.slice(i)
+  if (serveSite) return null
   return '/api' + p
 }
 
@@ -55,6 +61,7 @@ function clientIp(req, trustProxy) {
  */
 export function createApp({ config, store, notifier, rateLimiter, handleUpdate = null, log = console }) {
   const allowed = new Set(config.corsOrigins)
+  const serveStatic = config.staticDir ? createStaticHandler(config.staticDir) : null
 
   function corsHeaders(req) {
     const origin = req.headers.origin
@@ -118,11 +125,15 @@ export function createApp({ config, store, notifier, rateLimiter, handleUpdate =
   return createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost')
     // Хостинг может подключить приложение по префиксу (например, /api) и не срезать его — приводим к /api/...
-    const path = normalizePath(url.pathname)
+    const path = normalizePath(url.pathname, { serveSite: Boolean(serveStatic) })
     const cors = corsHeaders(req)
     // Процесс на хостинге может «спать»: каждое обращение — повод дослать недоставленные заявки.
     if (store.pendingLeads().length) notifier.flush().catch((e) => log.error('[notifier]', e.message))
     try {
+      if (path === null) {
+        if (await serveStatic(req, res, url.pathname)) return
+        return send(res, 404, { ok: false, error: 'not_found' })
+      }
       if (req.method === 'OPTIONS' && path.startsWith('/api/')) {
         res.writeHead(204, {
           ...cors,

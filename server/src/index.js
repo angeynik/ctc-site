@@ -21,7 +21,9 @@ const log = {
 
 const config = loadConfig()
 // Относительный DATA_DIR считаем от папки server/, а не от текущего каталога процесса.
-config.dataDir = fileURLToPath(new URL(config.dataDir, new URL('../', import.meta.url)))
+const serverRoot = new URL('../', import.meta.url)
+config.dataDir = fileURLToPath(new URL(config.dataDir, serverRoot))
+if (config.staticDir) config.staticDir = fileURLToPath(new URL(config.staticDir.replace(/\/?$/, '/'), serverRoot))
 const store = await createStore(config.dataDir)
 const telegram = config.telegram.token ? createTelegram(config.telegram.token, { apiBase: config.telegram.apiBase }) : null
 
@@ -34,7 +36,10 @@ const handleUpdate = telegram ? createBotHandler({ telegram, siteUrl: config.sit
 const server = createApp({ config, store, notifier, rateLimiter, handleUpdate, log })
 
 // На хостинге с Passenger аргументы listen() подменяются — приложение слушает сокет хостинга.
-server.listen(config.port, config.host, () => log.info(`[http] слушаю ${config.host}:${config.port}`))
+server.listen(config.port, config.host, () => {
+  log.info(`[http] слушаю ${config.host}:${config.port}`)
+  if (config.staticDir) log.info('[http] раздаю сайт из', config.staticDir)
+})
 notifier.start().catch((e) => log.error('[notifier]', e.message))
 
 let polling = null

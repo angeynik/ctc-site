@@ -24,6 +24,8 @@ export function loadConfig(env = process.env) {
     },
     siteUrl: (env.SITE_URL || 'https://ctc-klimat.by').replace(/\/$/, ''),
     dataDir: env.DATA_DIR || './data',
+    // Папка собранного сайта (web/dist). Задавать, если хостинг направляет в приложение все запросы домена.
+    staticDir: env.STATIC_DIR || '',
     rateLimit: {
       max: int(env.RATE_LIMIT_MAX, 5),
       windowMs: int(env.RATE_LIMIT_WINDOW_MIN, 10) * 60_000,
