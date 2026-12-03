@@ -1,0 +1,21 @@
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import { fileURLToPath, URL } from 'node:url'
+
+export default defineConfig({
+  plugins: [vue()],
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
+  server: {
+    // В разработке заявки уходят на локальный server/ (npm run dev в server/).
+    proxy: { '/api': 'http://127.0.0.1:3010' },
+  },
+  ssgOptions: {
+    formatting: 'none',
+  },
+  test: {
+    environment: 'jsdom',
+    include: ['tests/**/*.spec.js'],
+  },
+})

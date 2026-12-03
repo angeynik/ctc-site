@@ -1,0 +1,21 @@
+# systemd: /etc/systemd/system/ctc-leads.service
+# sudo systemctl daemon-reload && sudo systemctl enable --now ctc-leads
+[Unit]
+Description=CTC-Klimat lead server (site form -> Telegram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ctc
+WorkingDirectory=/opt/ctc-site/server
+ExecStart=/usr/bin/node --env-file=/opt/ctc-site/server/.env src/index.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/ctc-site/server/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
