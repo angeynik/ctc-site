@@ -9,6 +9,16 @@
 
 Требуется Node.js 22+ (в CI — 24).
 
+## Быстрый старт из корня
+
+```bash
+npm install          # ставит зависимости web/
+npm run serve        # сайт: http://localhost:5173 (то же — npm run dev)
+npm run server:dev   # сервер заявок (нужен server/.env), во втором терминале
+npm test             # тесты web и server
+npm run build        # → web/dist
+```
+
 ## web
 
 ```bash

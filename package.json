@@ -1,0 +1,17 @@
+{
+  "name": "ctc-site",
+  "private": true,
+  "description": "Сайт СООО «СТС-КЛИМАТ»: web/ (Vue 3) и server/ (заявки → Telegram). Корневые команды — обёртки.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "postinstall": "npm --prefix web install",
+    "serve": "npm --prefix web run dev",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "preview": "npm --prefix web run preview",
+    "lint": "npm --prefix web run lint",
+    "test": "npm --prefix web test && npm --prefix server test",
+    "server": "npm --prefix server start",
+    "server:dev": "npm --prefix server run dev"
+  }
+}
