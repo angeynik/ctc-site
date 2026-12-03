@@ -198,7 +198,7 @@ section[id],#form{scroll-margin-top:var(--header-h)}
 .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .team-card{background:var(--card);padding:28px;border-radius:14px;border:1px solid var(--border);text-align:center;transition:transform .3s,box-shadow .3s}
 .team-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.team-icon{width:64px;height:64px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;margin:0 auto 16px}
+.team-icon{width:88px;height:88px;margin:0 auto 16px}
 .team-card h3{font-size:16px;margin-bottom:8px}
 .team-card p{font-size:13px;color:var(--text-muted);line-height:1.6}
 
@@ -310,25 +310,20 @@ section[id],#form{scroll-margin-top:var(--header-h)}
 .clients-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .client-card{background:var(--card);padding:26px;border-radius:12px;border:1px solid var(--border);transition:box-shadow .3s,transform .3s}
 .client-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
-.client-logo{width:52px;height:52px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:12px;margin-bottom:14px;overflow:hidden}
-.client-logo svg{width:100%;height:100%;display:block}
+.client-logo{width:80px;height:80px;margin-bottom:14px}
 .client-card h3{font-size:16px;margin-bottom:4px}
 .client-location{font-size:12px;color:var(--text-muted);margin-bottom:10px}
 .client-card p{font-size:13px}
 
 /* ---------- Контакты ---------- */
 .contacts{padding:80px 0}
-.contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.contact-item{margin-bottom:22px}
-.contact-item h3{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;font-weight:600}
-.contact-item>a,.contact-item p{font-size:16px;color:var(--text);font-weight:500;display:block;margin-bottom:4px;word-break:break-word}
+.contacts-grid{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:20px 32px;max-width:1100px;margin:0 auto;padding:24px 28px;background:var(--card);border:1px solid var(--border);border-radius:16px;font-style:normal}
+.contact-item h3{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;font-weight:600}
+.contact-item>a,.contact-item p{font-size:15px;color:var(--text);font-weight:500;display:block;line-height:1.5;word-break:break-word}
 .contact-item>a:hover,.inline-link:hover{color:var(--primary)}
 .inline-link{color:var(--text)}
-.contact-address-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:380px}
-.address-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:36px;margin-bottom:20px}
-.contact-address-card h3{font-size:20px;margin-bottom:8px}
-.contact-address-card p{color:var(--text-muted);font-size:15px;margin-bottom:4px}
-.contact-address-card .btn{margin-top:20px}
+.contact-map-link{max-width:220px}
+.contact-map-hint{display:block;font-size:12px;font-weight:500;color:var(--primary);margin-top:2px}
 
 /* ---------- Подвал ---------- */
 .site-footer{background:#1a2332;color:#fff;padding:50px 0 20px}
@@ -397,6 +392,7 @@ section[id],#form{scroll-margin-top:var(--header-h)}
   .hero-grid{grid-template-columns:1fr}
   .hero-visual{display:none}
   .scheme-wrapper{grid-template-columns:1fr}
+  .contacts-grid{grid-template-columns:repeat(3,auto)}
   .footer-grid{grid-template-columns:1fr 1fr}
   .lab-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:repeat(2,1fr)}
@@ -426,7 +422,8 @@ section[id],#form{scroll-margin-top:var(--header-h)}
   .section-header h2,.about h2{font-size:24px}
   .section-header p{font-size:14px}
   .features{padding:40px 0}
-  .features-grid,.services-grid,.team-grid,.guarantees-grid,.clients-grid,.contacts-grid,.about-grid{grid-template-columns:1fr}
+  .features-grid,.services-grid,.team-grid,.guarantees-grid,.clients-grid,.about-grid{grid-template-columns:1fr}
+  .contacts-grid{grid-template-columns:1fr 1fr;padding:20px}
   .features-grid,.services-grid,.team-grid,.guarantees-grid,.clients-grid{gap:14px}
   .feature-card,.client-card{padding:20px}
   .feature-icon{width:72px;height:72px;margin-bottom:14px}
@@ -456,7 +453,6 @@ section[id],#form{scroll-margin-top:var(--header-h)}
   .form-wrapper{padding:28px 18px;border-radius:14px}
   .form-promo{padding:13px 14px;margin-bottom:20px}
   .form-checks{grid-template-columns:1fr;gap:8px;margin-bottom:18px}
-  .contact-address-card{min-height:280px;padding:24px}
   .footer-grid{grid-template-columns:1fr;gap:24px}
   .footer-bottom{font-size:11px;flex-direction:column;text-align:center;align-items:center}
   .modal-header,.modal-body{padding-left:18px;padding-right:18px}
@@ -473,7 +469,7 @@ section[id],#form{scroll-margin-top:var(--header-h)}
   .logo-sub{font-size:7px;max-width:145px}
   .header-inner{gap:8px}
   .header-actions{gap:7px}
-  .portfolio-grid,.about-features,.steps{grid-template-columns:1fr}
+  .portfolio-grid,.about-features,.steps,.contacts-grid{grid-template-columns:1fr}
   .hero h1{font-size:25px}
 }
 @media (max-width:380px){

@@ -98,11 +98,11 @@ async function submit() {
     <div class="container">
       <div class="section-header">
         <span class="section-tag">БЕСПЛАТНАЯ КОНСУЛЬТАЦИЯ</span>
-        <h2>Оставьте заявку — перезвоним в течение рабочего дня</h2>
+        <h2>Оставьте заявку — мы вам перезвоним</h2>
         <p>Ответим на все вопросы по вашему объекту, рассчитаем стоимость и предложим оптимальное решение.</p>
       </div>
       <div class="form-wrapper">
-        <div class="form-promo"><span class="form-promo-icon" aria-hidden="true">✓</span><span><strong>Бесплатная консультация</strong><small>Ответим в течение 1 рабочего дня</small></span></div>
+        <div class="form-promo"><span class="form-promo-icon" aria-hidden="true">✓</span><strong>Бесплатная консультация</strong></div>
         <ul class="form-checks">
           <li v-for="perk in formPerks" :key="perk" class="form-check">{{ perk }}</li>
         </ul>
@@ -110,7 +110,7 @@ async function submit() {
         <div v-if="status === 'success'" class="form-result success" role="status">
           <div class="form-result-icon" aria-hidden="true">✓</div>
           <h3>Заявка отправлена</h3>
-          <p>Спасибо! Мы свяжемся с вами в течение рабочего дня.</p>
+          <p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>
           <button type="button" class="btn btn-outline" @click="status = 'idle'">Отправить ещё одну</button>
         </div>
 

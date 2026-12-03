@@ -20,7 +20,6 @@ import TeamSection from '@/components/sections/TeamSection.vue'
 import StepsSection from '@/components/sections/StepsSection.vue'
 import GuaranteesSection from '@/components/sections/GuaranteesSection.vue'
 import CertificateSection from '@/components/sections/CertificateSection.vue'
-import SchemeSection from '@/components/sections/SchemeSection.vue'
 import FaqSection from '@/components/sections/FaqSection.vue'
 import LeadFormSection from '@/components/sections/LeadFormSection.vue'
 import ClientsSection from '@/components/sections/ClientsSection.vue'
@@ -90,7 +89,7 @@ useHead({
     <StepsSection />
     <GuaranteesSection />
     <CertificateSection />
-    <SchemeSection />
+    <!-- Блок «Что мы делаем в каждом помещении» (SchemeSection) скрыт по решению заказчика. -->
     <FaqSection />
     <LeadFormSection @privacy="privacyOpen = true" />
     <ClientsSection />

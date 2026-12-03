@@ -31,7 +31,7 @@ const year = new Date().getFullYear()
           <h4>Контакты</h4>
           <a v-for="p in company.phones" :key="p.href" :href="p.href">{{ p.display }}</a>
           <a :href="`mailto:${company.email}`">{{ company.email }}</a>
-          <p>{{ company.address.full }}</p>
+          <a :href="company.address.mapUrl" target="_blank" rel="noopener">{{ company.address.full }}</a>
         </div>
       </div>
       <div class="footer-bottom">

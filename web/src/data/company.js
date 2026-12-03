@@ -17,6 +17,8 @@ export const company = {
     city: 'Минск',
     country: 'BY',
     full: 'г. Минск, ул. Пинская, 35, каб. 314',
+    // Поиск адреса на Яндекс Картах (без кабинета — по нему геокодер не ищет).
+    mapUrl: 'https://yandex.by/maps/?text=' + encodeURIComponent('Минск, улица Пинская, 35'),
   },
   hours: [
     { days: 'Пн–Пт', time: '9:00 – 18:00' },

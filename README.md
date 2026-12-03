@@ -33,6 +33,7 @@ npm run build     # → web/dist (статический сайт)
 Тексты и контакты лежат в `web/src/data/` (`company.js`, `services.js`, `content.js`), иллюстрации — в `illustrations.js`.
 Параметры сборки — `web/.env`: `VITE_SITE_URL` (canonical/og:url) и `VITE_API_URL`
 (адрес сервера заявок; пусто — тот же домен).
+`robots.txt` и `sitemap.xml` создаются при сборке из `VITE_SITE_URL` (см. `web/vite.config.js`).
 
 ## server
 
