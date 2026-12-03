@@ -1,11 +1,12 @@
 <script setup>
 import { ref, watch, onBeforeUnmount, useId } from 'vue'
 import { lockScroll, unlockScroll } from '@/composables/useScrollLock.js'
+import SpotIcon from '@/components/ui/SpotIcon.vue'
 
 // Модальное окно на <dialog>: ловушка фокуса, Escape, возврат фокуса и inert-фон — средствами браузера.
 const props = defineProps({
   open: { type: Boolean, default: false },
-  icon: { type: String, default: '' },
+  icon: { type: String, default: '' }, // имя иконки из spotIcons
   wide: { type: Boolean, default: false },
 })
 const emit = defineEmits(['update:open'])
@@ -45,7 +46,7 @@ defineExpose({ close })
 <template>
   <dialog ref="dialog" class="modal" :class="{ 'modal-wide': wide }" :aria-labelledby="titleId" @close="onClose" @click="onClick">
     <div class="modal-header">
-      <div v-if="icon" class="modal-icon" aria-hidden="true">{{ icon }}</div>
+      <SpotIcon v-if="icon" class="modal-icon" :name="icon" />
       <button type="button" class="modal-close" aria-label="Закрыть окно" @click="close">✕</button>
     </div>
     <div class="modal-body">

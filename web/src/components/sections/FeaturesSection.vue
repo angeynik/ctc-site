@@ -1,5 +1,6 @@
 <script setup>
 import { features } from '@/data/content.js'
+import SpotIcon from '@/components/ui/SpotIcon.vue'
 </script>
 
 <template>
@@ -7,7 +8,7 @@ import { features } from '@/data/content.js'
     <div class="container">
       <div class="features-grid">
         <div v-for="f in features" :key="f.title" class="feature-card">
-          <div class="feature-icon" aria-hidden="true">{{ f.icon }}</div>
+          <SpotIcon class="feature-icon" :name="f.icon" />
           <h3>{{ f.title }}</h3>
           <p>{{ f.text }}</p>
         </div>

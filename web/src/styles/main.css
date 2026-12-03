@@ -120,7 +120,8 @@ section[id],#form{scroll-margin-top:var(--header-h)}
 .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .feature-card{background:var(--card);padding:28px;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform .3s}
 .feature-card:hover{transform:translateY(-4px)}
-.feature-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;margin-bottom:16px}
+.spot-icon{display:block;flex-shrink:0}
+.feature-icon{width:88px;height:88px;margin-bottom:18px}
 .feature-card h3{font-size:17px;margin-bottom:8px}
 .feature-card p{color:var(--text-muted);font-size:14px}
 
@@ -351,7 +352,7 @@ section[id],#form{scroll-margin-top:var(--header-h)}
 .modal::backdrop{background:rgba(15,23,42,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .modal-header{padding:24px 28px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.modal-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;flex-shrink:0}
+.modal-icon{width:72px;height:72px}
 .modal-close{margin-left:auto;background:var(--light);border:1px solid var(--border);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;color:var(--text-muted);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s;flex-shrink:0}
 .modal-close:hover{background:#fee2e2;color:#dc2626;border-color:#fecaca}
 .modal-body{padding:18px 28px 28px}
@@ -428,6 +429,8 @@ section[id],#form{scroll-margin-top:var(--header-h)}
   .features-grid,.services-grid,.team-grid,.guarantees-grid,.clients-grid,.contacts-grid,.about-grid{grid-template-columns:1fr}
   .features-grid,.services-grid,.team-grid,.guarantees-grid,.clients-grid{gap:14px}
   .feature-card,.client-card{padding:20px}
+  .feature-icon{width:72px;height:72px;margin-bottom:14px}
+  .modal-icon{width:60px;height:60px}
   .services,.portfolio,.about,.lab,.team,.how-work,.guarantees,.certificates,.scheme-section,.faq,.form-section,.clients,.contacts{padding:50px 0}
   .service-card{padding:22px}
   .service-illustration{height:142px;margin:-22px -22px 17px;border-radius:14px 14px 0 0}

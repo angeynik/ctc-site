@@ -14,6 +14,9 @@
       <linearGradient id="prj-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#28b5ee" /><stop offset="1" stop-color="#0754a0" /></linearGradient>
       <filter id="prj-shadow" x="-20%" y="-25%" width="145%" height="165%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#235b86" flood-opacity=".2" /></filter>
 
+      <filter id="spot-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#235b86" flood-opacity=".22" /></filter>
+      <clipPath id="spot-clip" clipPathUnits="userSpaceOnUse"><rect x="1" y="1" width="94" height="94" rx="22" /></clipPath>
+
       <linearGradient id="brand-fan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38c5ff" /><stop offset=".5" stop-color="#0782d8" /><stop offset="1" stop-color="#06458d" /></linearGradient>
       <linearGradient id="brand-shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#45c5ff" /><stop offset=".48" stop-color="#0876d1" /><stop offset="1" stop-color="#06458d" /></linearGradient>
       <linearGradient id="brand-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>

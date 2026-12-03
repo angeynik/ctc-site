@@ -6,7 +6,7 @@ export function escapeHtml(s) {
 
 export const company = {
   name: 'СООО «СТС-КЛИМАТ»',
-  phones: ['+375 (17) 221-10-01', '+375 (29) 606-07-84 (А1)'],
+  phones: ['+375 (17) 221-10-01', '+375 (29) 606-07-84'],
   email: 'info@ctc-klimat.by',
   address: 'г. Минск, ул. Пинская, 35, каб. 314',
   hours: 'Пн–Пт 9:00–18:00',

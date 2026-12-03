@@ -9,7 +9,7 @@ export const company = {
   experienceSince: 1993,
   phones: [
     { href: 'tel:+375172211001', display: '+375 (17) 221-10-01', e164: '+375172211001' },
-    { href: 'tel:+375296060784', display: '+375 (29) 606-07-84', e164: '+375296060784', label: 'А1' },
+    { href: 'tel:+375296060784', display: '+375 (29) 606-07-84', e164: '+375296060784' },
   ],
   email: 'info@ctc-klimat.by',
   address: {

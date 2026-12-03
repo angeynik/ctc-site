@@ -7,7 +7,7 @@ const open = defineModel({ type: Boolean, default: false })
 
 <template>
   <!-- ЧЕРНОВИК: текст политики должен утвердить юрист компании (Закон РБ № 99-З «О защите персональных данных»). -->
-  <BaseModal v-model:open="open" icon="🔒">
+  <BaseModal v-model:open="open" icon="privacy">
     <template #default="{ titleId }">
       <h2 :id="titleId">Политика обработки персональных данных</h2>
       <p class="modal-subtitle">{{ company.legalName }}, {{ company.address.full }}</p>
