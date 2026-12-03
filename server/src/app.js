@@ -33,6 +33,13 @@ function readBody(req) {
   })
 }
 
+export function normalizePath(pathname) {
+  const p = pathname.replace(/\/+$/, '') || '/'
+  const i = p.indexOf('/api/')
+  if (i >= 0) return p.slice(i)
+  return '/api' + p
+}
+
 function clientIp(req, trustProxy) {
   if (trustProxy) {
     const xff = req.headers['x-forwarded-for']
@@ -46,7 +53,7 @@ function clientIp(req, trustProxy) {
  *   POST /api/lead   — принять заявку
  *   GET  /api/health — состояние сервиса
  */
-export function createApp({ config, store, notifier, rateLimiter, log = console }) {
+export function createApp({ config, store, notifier, rateLimiter, handleUpdate = null, log = console }) {
   const allowed = new Set(config.corsOrigins)
 
   function corsHeaders(req) {
@@ -96,11 +103,27 @@ export function createApp({ config, store, notifier, rateLimiter, log = console 
     return send(res, 200, { ok: true, id: record.id }, cors)
   }
 
+  async function handleWebhook(req, res) {
+    const secret = config.telegram.webhookSecret
+    if (!handleUpdate || !secret || req.headers['x-telegram-bot-api-secret-token'] !== secret) {
+      return send(res, 403, { ok: false })
+    }
+    let update
+    try { update = JSON.parse(await readBody(req)) } catch { return send(res, 400, { ok: false }) }
+    // Отвечаем Telegram сразу, обрабатываем после — иначе медленный ответ вызовет повторную доставку.
+    send(res, 200, { ok: true })
+    handleUpdate(update).catch((e) => log.error('[bot] обработка сообщения:', e.message))
+  }
+
   return createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost')
+    // Хостинг может подключить приложение по префиксу (например, /api) и не срезать его — приводим к /api/...
+    const path = normalizePath(url.pathname)
     const cors = corsHeaders(req)
+    // Процесс на хостинге может «спать»: каждое обращение — повод дослать недоставленные заявки.
+    if (store.pendingLeads().length) notifier.flush().catch((e) => log.error('[notifier]', e.message))
     try {
-      if (req.method === 'OPTIONS' && url.pathname.startsWith('/api/')) {
+      if (req.method === 'OPTIONS' && path.startsWith('/api/')) {
         res.writeHead(204, {
           ...cors,
           'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
@@ -109,11 +132,14 @@ export function createApp({ config, store, notifier, rateLimiter, log = console 
         })
         return res.end()
       }
-      if (url.pathname === '/api/lead') {
+      if (path === '/api/telegram/webhook' && req.method === 'POST') {
+        return await handleWebhook(req, res)
+      }
+      if (path === '/api/lead') {
         if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'method' }, { ...cors, Allow: 'POST' })
         return await handleLead(req, res, cors)
       }
-      if (url.pathname === '/api/health' && req.method === 'GET') {
+      if (path === '/api/health' && req.method === 'GET') {
         return send(res, 200, {
           ok: true,
           telegram: Boolean(config.telegram.token && config.telegram.managerChatIds.length),

@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { loadConfig } from './config.js'
 import { createStore } from './store.js'
 import { createTelegram } from './telegram.js'
@@ -6,6 +8,11 @@ import { createRateLimiter } from './rateLimit.js'
 import { createBotHandler, startPolling } from './bot.js'
 import { createApp } from './app.js'
 
+// .env рядом с package.json. На хостинге приложение может стартовать без --env-file,
+// поэтому читаем файл сами; уже заданные переменные окружения не перезаписываются.
+const envFile = fileURLToPath(new URL('../.env', import.meta.url))
+if (existsSync(envFile)) process.loadEnvFile(envFile)
+
 const ts = () => new Date().toISOString()
 const log = {
   info: (...a) => console.log(ts(), ...a),
@@ -13,6 +20,8 @@ const log = {
 }
 
 const config = loadConfig()
+// Относительный DATA_DIR считаем от папки server/, а не от текущего каталога процесса.
+config.dataDir = fileURLToPath(new URL(config.dataDir, new URL('../', import.meta.url)))
 const store = await createStore(config.dataDir)
 const telegram = config.telegram.token ? createTelegram(config.telegram.token, { apiBase: config.telegram.apiBase }) : null
 
@@ -21,15 +30,31 @@ else if (!config.telegram.managerChatIds.length) log.error('[config] TELEGRAM_MA
 
 const notifier = createNotifier({ telegram, chatIds: config.telegram.managerChatIds, store, log })
 const rateLimiter = createRateLimiter(config.rateLimit)
-const server = createApp({ config, store, notifier, rateLimiter, log })
+const handleUpdate = telegram ? createBotHandler({ telegram, siteUrl: config.siteUrl }) : null
+const server = createApp({ config, store, notifier, rateLimiter, handleUpdate, log })
 
+// На хостинге с Passenger аргументы listen() подменяются — приложение слушает сокет хостинга.
 server.listen(config.port, config.host, () => log.info(`[http] слушаю ${config.host}:${config.port}`))
 notifier.start().catch((e) => log.error('[notifier]', e.message))
 
-const polling = telegram && config.telegram.polling
-  ? startPolling({ telegram, store, handleUpdate: createBotHandler({ telegram, siteUrl: config.siteUrl }), log })
-  : null
-if (polling) log.info('[bot] long polling запущен')
+let polling = null
+if (telegram && config.telegram.mode === 'polling') {
+  polling = startPolling({ telegram, store, handleUpdate, log })
+  log.info('[bot] long polling запущен')
+} else if (telegram && config.telegram.mode === 'webhook') {
+  if (!config.telegram.webhookUrl || !config.telegram.webhookSecret) {
+    log.error('[bot] для TELEGRAM_MODE=webhook нужны TELEGRAM_WEBHOOK_URL и TELEGRAM_WEBHOOK_SECRET')
+  } else {
+    telegram.call('setWebhook', {
+      url: config.telegram.webhookUrl,
+      secret_token: config.telegram.webhookSecret,
+      allowed_updates: ['message'],
+    })
+      .then(() => telegram.call('setMyCommands', { commands: [{ command: 'start', description: 'О компании и контакты' }] }))
+      .then(() => log.info('[bot] webhook установлен:', config.telegram.webhookUrl))
+      .catch((e) => log.error('[bot] setWebhook:', e.message))
+  }
+}
 
 function shutdown(signal) {
   log.info(`[app] ${signal}, остановка`)

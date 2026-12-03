@@ -9,13 +9,15 @@ Wants=network-online.target
 Type=simple
 User=ctc
 WorkingDirectory=/opt/ctc-site/server
-ExecStart=/usr/bin/node --env-file=/opt/ctc-site/server/.env src/index.js
+ExecStart=/usr/bin/node app.cjs
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
 ProtectSystem=strict
 ReadWritePaths=/opt/ctc-site/server/data
 PrivateTmp=true
+
+# В .env для этого варианта: TELEGRAM_MODE=polling, TRUST_PROXY=1.
 
 [Install]
 WantedBy=multi-user.target

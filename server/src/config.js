@@ -15,7 +15,11 @@ export function loadConfig(env = process.env) {
     telegram: {
       token: env.TELEGRAM_BOT_TOKEN || '',
       managerChatIds: list(env.TELEGRAM_MANAGER_CHAT_IDS),
-      polling: env.TELEGRAM_POLLING !== '0',
+      // webhook — Telegram сам присылает сообщения (нужно для хостинга, где процесс засыпает);
+      // polling — сервер опрашивает Telegram (нужен постоянно работающий процесс).
+      mode: env.TELEGRAM_MODE === 'webhook' ? 'webhook' : env.TELEGRAM_MODE === 'off' ? 'off' : 'polling',
+      webhookUrl: env.TELEGRAM_WEBHOOK_URL || '',
+      webhookSecret: env.TELEGRAM_WEBHOOK_SECRET || '',
       apiBase: (env.TELEGRAM_API_BASE || 'https://api.telegram.org').replace(/\/$/, ''),
     },
     siteUrl: (env.SITE_URL || 'https://ctc-klimat.by').replace(/\/$/, ''),

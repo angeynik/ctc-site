@@ -4,10 +4,11 @@
   "private": true,
   "description": "Приём заявок с сайта СТС-КЛИМАТ и пересылка в Telegram",
   "type": "module",
+  "main": "app.cjs",
   "engines": { "node": ">=22" },
   "scripts": {
-    "start": "node --env-file-if-exists=.env src/index.js",
-    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "start": "node app.cjs",
+    "dev": "node --watch app.cjs",
     "test": "node --test"
   }
 }
