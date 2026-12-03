@@ -12,8 +12,15 @@ const desktopLinks = navLinks.filter((l) => !l.mobileOnly)
 const active = ref('')
 let observer = null
 
+// Подвал с контактами короткий и не доходит до середины экрана — у самого низа страницы подсвечиваем «Контакты».
+function onScroll() {
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+  if (atBottom) active.value = desktopLinks[desktopLinks.length - 1].href
+}
+
 onMounted(() => {
   sync()
+  window.addEventListener('scroll', onScroll, { passive: true })
   // Подсветка пункта меню текущего раздела.
   const sections = desktopLinks.map((l) => document.querySelector(l.href)).filter(Boolean)
   if (!('IntersectionObserver' in window) || !sections.length) return
@@ -22,7 +29,10 @@ onMounted(() => {
   }, { rootMargin: '-45% 0px -50% 0px' })
   sections.forEach((s) => observer.observe(s))
 })
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  window.removeEventListener('scroll', onScroll)
+})
 </script>
 
 <template>

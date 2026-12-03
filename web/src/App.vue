@@ -23,7 +23,6 @@ import CertificateSection from '@/components/sections/CertificateSection.vue'
 import FaqSection from '@/components/sections/FaqSection.vue'
 import LeadFormSection from '@/components/sections/LeadFormSection.vue'
 import ClientsSection from '@/components/sections/ClientsSection.vue'
-import ContactsSection from '@/components/sections/ContactsSection.vue'
 import ServiceModals from '@/components/sections/ServiceModals.vue'
 import PrivacyModal from '@/components/sections/PrivacyModal.vue'
 
@@ -93,7 +92,6 @@ useHead({
     <FaqSection />
     <LeadFormSection @privacy="privacyOpen = true" />
     <ClientsSection />
-    <ContactsSection />
   </main>
   <AppFooter @privacy="privacyOpen = true" />
   <FloatingButtons />
