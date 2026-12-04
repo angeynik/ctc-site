@@ -20,7 +20,6 @@
       <linearGradient id="brand-fan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38c5ff" /><stop offset=".5" stop-color="#0782d8" /><stop offset="1" stop-color="#06458d" /></linearGradient>
       <linearGradient id="brand-shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#45c5ff" /><stop offset=".48" stop-color="#0876d1" /><stop offset="1" stop-color="#06458d" /></linearGradient>
       <linearGradient id="brand-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
-      <linearGradient id="brand-page" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#dcefff" /></linearGradient>
     </defs>
   </svg>
 </template>
