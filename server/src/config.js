@@ -8,7 +8,9 @@ function int(value, fallback) {
 
 export function loadConfig(env = process.env) {
   return {
-    host: env.HOST || '127.0.0.1',
+    // ispmanager передаёт либо SOCKET (unix-сокет), либо PORT + INSTANCE_HOST — они важнее .env.
+    socket: env.SOCKET || '',
+    host: env.INSTANCE_HOST || env.HOST || '127.0.0.1',
     port: int(env.PORT, 3010),
     trustProxy: env.TRUST_PROXY === '1',
     corsOrigins: list(env.CORS_ORIGINS),

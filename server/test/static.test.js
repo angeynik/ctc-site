@@ -51,3 +51,34 @@ test('STATIC_DIR: сайт и API в одном приложении', async () 
     await rm(dir, { recursive: true, force: true })
   }
 })
+
+test('STATIC_DIR: скрытые файлы и папка сервера внутри сайта не отдаются', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'ctc-static-'))
+  const site = join(dir, 'site')
+  const srv = join(site, 'ctc-server')
+  await mkdir(join(srv, 'data'), { recursive: true })
+  await writeFile(join(site, 'index.html'), '<!doctype html><title>CTC</title>')
+  await writeFile(join(site, '.htaccess'), 'secret')
+  await writeFile(join(srv, '.env'), 'TELEGRAM_BOT_TOKEN=secret')
+  await writeFile(join(srv, 'package.json'), '{}')
+  await writeFile(join(srv, 'data', 'leads.jsonl'), '{"phone":"+375"}')
+
+  const config = { ...loadConfig({ STATIC_DIR: site }), serverRoot: srv, dataDir: join(srv, 'data') }
+  const store = await createStore(config.dataDir)
+  const notifier = createNotifier({ telegram: null, chatIds: [], store, log: silent })
+  const rateLimiter = createRateLimiter(config.rateLimit)
+  const server = createApp({ config, store, notifier, rateLimiter, log: silent })
+  await new Promise((r) => server.listen(0, '127.0.0.1', r))
+  const base = `http://127.0.0.1:${server.address().port}`
+  try {
+    for (const p of ['/.htaccess', '/ctc-server/.env', '/ctc-server/package.json', '/ctc-server/data/leads.jsonl', '/ctc-server/', '/ctc-server']) {
+      const res = await fetch(base + p)
+      const body = await res.text()
+      assert.ok(!body.includes('secret') && !body.includes('+375') && body !== '{}', `утечка по ${p}`)
+    }
+  } finally {
+    rateLimiter.stop()
+    await new Promise((r) => server.close(r))
+    await rm(dir, { recursive: true, force: true })
+  }
+})

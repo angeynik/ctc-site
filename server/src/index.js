@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, unlinkSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { loadConfig } from './config.js'
 import { createStore } from './store.js'
@@ -22,6 +22,7 @@ const log = {
 const config = loadConfig()
 // Относительный DATA_DIR считаем от папки server/, а не от текущего каталога процесса.
 const serverRoot = new URL('../', import.meta.url)
+config.serverRoot = fileURLToPath(serverRoot)
 config.dataDir = fileURLToPath(new URL(config.dataDir, serverRoot))
 if (config.staticDir) config.staticDir = fileURLToPath(new URL(config.staticDir.replace(/\/?$/, '/'), serverRoot))
 const store = await createStore(config.dataDir)
@@ -36,10 +37,18 @@ const handleUpdate = telegram ? createBotHandler({ telegram, siteUrl: config.sit
 const server = createApp({ config, store, notifier, rateLimiter, handleUpdate, log })
 
 // На хостинге с Passenger аргументы listen() подменяются — приложение слушает сокет хостинга.
-server.listen(config.port, config.host, () => {
-  log.info(`[http] слушаю ${config.host}:${config.port}`)
+function onListening() {
+  log.info(`[http] слушаю ${config.socket || `${config.host}:${config.port}`}`)
   if (config.staticDir) log.info('[http] раздаю сайт из', config.staticDir)
-})
+}
+if (config.socket) {
+  // После перезапуска старый файл сокета мешает listen() — удаляем его.
+  if (existsSync(config.socket)) unlinkSync(config.socket)
+  server.listen(config.socket, onListening)
+} else {
+  server.listen(config.port, config.host, onListening)
+}
+server.on('error', (e) => { log.error('[http]', e.message); process.exit(1) })
 notifier.start().catch((e) => log.error('[notifier]', e.message))
 
 let polling = null

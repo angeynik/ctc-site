@@ -25,15 +25,20 @@ const TYPES = {
  * Раздача собранного сайта (web/dist), если хостинг направляет в Node-приложение все запросы домена.
  * Возвращает false, если файл не найден и запрос нужно обработать дальше.
  */
-export function createStaticHandler(rootDir) {
+export function createStaticHandler(rootDir, { exclude = [] } = {}) {
   const root = normalize(rootDir + sep)
+  // Папки, которые нельзя отдавать даже если они внутри сайта (сам сервер: .env, data/ с заявками).
+  const blocked = exclude.map((d) => normalize(d + sep))
 
   async function fileFor(pathname) {
     let rel
     try { rel = decodeURIComponent(pathname) } catch { return null }
     if (rel.includes('\0')) return null
+    // Скрытые файлы и папки (.env, .git, .pm2 …) не отдаём никогда.
+    if (rel.split('/').some((seg) => seg.startsWith('.'))) return null
     let file = normalize(join(root, rel))
     if (!file.startsWith(root)) return null // выход за пределы папки сайта
+    if (blocked.some((b) => file.startsWith(b) || file + sep === b)) return null
     try {
       const st = await stat(file)
       if (st.isDirectory()) {

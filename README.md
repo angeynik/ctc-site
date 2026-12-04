@@ -56,20 +56,33 @@ npm test               # node --test
    полученный id (вида `-100…`) — в `TELEGRAM_MANAGER_CHAT_IDS`, перезапустить.
 4. Проверка: `GET /api/health` → `"telegram": true`; написать боту `/start`; отправить тестовую заявку с сайта.
 
-## Развёртывание на hoster.by (виртуальный хостинг с Node.js)
+## Развёртывание на hoster.by (ispmanager, Node.js)
 
-В панели hoster.by Node.js включается для всего сайта («Сайты → Параметры запуска Node.js»).
-В этом случае все запросы домена идут в Node-приложение, поэтому оно отдаёт и сайт (`STATIC_DIR`), и API (`/api/...`).
+Панель — ispmanager. Node.js включается для всего сайта: «Сайты → ctc-klimat.by → Параметры запуска (Node.js)».
+Приложение запускается через pm2 из папки сайта `/var/www/<пользователь>/data/www/ctc-klimat.by`.
+Слушать оно должно то, что передаёт панель: `SOCKET` (unix-сокет) или `PORT` + `INSTANCE_HOST` — сервер
+поддерживает оба варианта, значения панели важнее `.env`.
 
-1. **Сайт.** `npm run build` в корне репозитория. Содержимое `web/dist/` загрузить в корневую папку сайта.
-2. **Сервер.** Загрузить `server/app.cjs`, `server/package.json`, `server/src/` в отдельную папку,
-   например `ctc-server/` (не внутрь корня сайта). Зависимостей нет, `npm install` не нужен.
+Структура на хостинге:
+```
+/var/www/<пользователь>/data/
+├── www/ctc-klimat.by/   ← содержимое web/dist (сайт)
+└── ctc-server/          ← server/app.cjs, server/package.json, server/src/, .env  (НЕ внутри www!)
+    └── data/            ← заявки, создаётся автоматически
+```
+`ctc-server/` нельзя класть в папку сайта: nginx может отдать `.env` (токен бота) и `data/leads.jsonl` (заявки)
+по прямой ссылке. Раздача статики самим приложением такие файлы не отдаёт, но nginx от этого не защищён.
+
+1. **Сайт:** `npm run build`, содержимое `web/dist/` — в `www/ctc-klimat.by/`.
+2. **Сервер:** `server/app.cjs`, `server/package.json`, `server/src/` — в `ctc-server/`. Зависимостей нет.
 3. **`ctc-server/.env`** по образцу `.env.example`: `TELEGRAM_MODE=webhook`, `TRUST_PROXY=1`,
-   `STATIC_DIR=<путь к корневой папке сайта>`, токен, секрет webhook, id чата менеджеров.
-4. **Параметры запуска Node.js:** команда `node <путь>/ctc-server/app.cjs`
-   (или `npm start`, если панель запускает команды из папки `ctc-server`). Переменные окружения в панели не нужны —
-   они в `.env`; заданные в панели важнее.
-5. Проверить `https://ctc-klimat.by/api/health` (JSON) и главную страницу.
+   `STATIC_DIR=/var/www/<пользователь>/data/www/ctc-klimat.by`, токен, секрет webhook, id чата менеджеров.
+   `HOST` и `PORT` можно не указывать — их задаёт панель.
+4. **Параметры запуска (Node.js):** «Указать команду вручную» →
+   `node /var/www/<пользователь>/data/ctc-server/app.cjs`. Переменные окружения в панели не нужны.
+   «Сохранить и перезапустить».
+5. Проверить `https://ctc-klimat.by/` и `https://ctc-klimat.by/api/health` (JSON).
+   Логи: в панели (журналы проекта) или `~/.pm2/logs/ctc-klimat.by-out.log` / `-error.log`.
 
 Заявки хранятся в `ctc-server/data/` (`leads.jsonl` — архив). Если Telegram был недоступен, заявка остаётся в
 `pending.json` и досылается при следующем обращении к приложению.

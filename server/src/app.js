@@ -61,7 +61,9 @@ function clientIp(req, trustProxy) {
  */
 export function createApp({ config, store, notifier, rateLimiter, handleUpdate = null, log = console }) {
   const allowed = new Set(config.corsOrigins)
-  const serveStatic = config.staticDir ? createStaticHandler(config.staticDir) : null
+  const serveStatic = config.staticDir
+    ? createStaticHandler(config.staticDir, { exclude: [config.serverRoot, config.dataDir].filter(Boolean) })
+    : null
 
   function corsHeaders(req) {
     const origin = req.headers.origin
