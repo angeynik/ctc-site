@@ -11,8 +11,10 @@ import ShieldIcon from '@/components/ui/ShieldIcon.vue'
       <div class="guarantees-grid">
         <div v-for="g in guarantees" :key="g.title" class="guarantee-card">
           <div class="guarantee-icon"><ShieldIcon /></div>
-          <h3>{{ g.title }}</h3>
-          <div class="guarantee-value">{{ g.value }}</div>
+          <div class="guarantee-head">
+            <div class="guarantee-value">{{ g.value }}</div>
+            <h3>{{ g.title }}</h3>
+          </div>
           <p>{{ g.text }}</p>
         </div>
       </div>

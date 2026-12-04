@@ -11,10 +11,15 @@ import SectionHeader from '@/components/ui/SectionHeader.vue'
         <div class="cert-card">
           <div class="cert-badge" aria-hidden="true">
             <svg viewBox="0 0 88 88" width="64" height="64" focusable="false">
-              <path d="M24 11H53L67 25V65Q67 70 62 70H24Q19 70 19 65V16Q19 11 24 11Z" fill="url(#brand-page)" stroke="#fff" stroke-width="2.5" />
-              <path d="M53 11V25H67" fill="#b9e4ff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" />
-              <path d="M29 34H56M29 42H56M29 50H48" stroke="#0876d1" stroke-width="3" stroke-linecap="round" />
-              <circle cx="54" cy="61" r="11" fill="#0a86d4" stroke="#fff" stroke-width="2" /><path d="m48 61 4 4 8-9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="9" y="17" width="70" height="48" rx="4" fill="url(#brand-page)" stroke="#fff" stroke-width="2.5" />
+              <rect x="14.5" y="22.5" width="59" height="37" rx="2" fill="none" stroke="#0876d1" stroke-width="1.4" opacity=".45" />
+              <path d="M22 31H52" stroke="#0876d1" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M22 39H44M22 46H38" stroke="#0876d1" stroke-width="2.4" stroke-linecap="round" opacity=".7" />
+              <path d="M53 61 49 78l5.5-3.5L57.5 80 60.5 64Z" fill="#5dcfff" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M67 61 71 78l-5.5-3.5L62.5 80 59.5 64Z" fill="#5dcfff" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="60" cy="55" r="12" fill="#0a86d4" stroke="#fff" stroke-width="2.2" />
+              <circle cx="60" cy="55" r="8" fill="none" stroke="#fff" stroke-width="1.3" opacity=".8" />
+              <path d="m55.5 55 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
           <h3>Аттестат аккредитации</h3>

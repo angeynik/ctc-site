@@ -213,15 +213,16 @@ section[id],#form{scroll-margin-top:var(--header-h)}
 .step p{font-size:13px;color:var(--text-muted)}
 
 /* ---------- Гарантии ---------- */
-.guarantees{padding:80px 0;background:var(--bg-alt)}
-.guarantees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.guarantee-card{background:var(--card);padding:28px;border-radius:14px;border:1px solid var(--border);transition:transform .3s,box-shadow .3s,border-color .3s;display:flex;flex-direction:column;align-items:flex-start}
-.guarantee-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
-.guarantee-icon{width:68px;height:76px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;filter:drop-shadow(0 5px 7px rgba(0,102,204,.2))}
-.guarantee-icon svg{display:block;width:64px;height:72px}
-.guarantee-card h3{font-size:17px;margin-bottom:8px;min-height:2.5em;line-height:1.3}
-.guarantee-card p{font-size:14px;color:var(--text-muted);line-height:1.6}
-.guarantee-value{font-size:28px;font-weight:700;color:var(--primary);margin:8px 0}
+.guarantees{padding:64px 0;background:var(--bg-alt)}
+.guarantees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.guarantee-card{background:var(--card);padding:18px 20px;border-radius:12px;border:1px solid var(--border);transition:transform .3s,box-shadow .3s,border-color .3s;display:grid;grid-template-columns:44px 1fr;column-gap:14px;row-gap:8px;align-items:center}
+.guarantee-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.guarantee-icon{width:44px;height:50px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 5px rgba(0,102,204,.2))}
+.guarantee-icon svg{display:block;width:40px;height:45px}
+.guarantee-head{min-width:0}
+.guarantee-card h3{font-size:15px;line-height:1.3;margin:0}
+.guarantee-card p{grid-column:1 / -1;font-size:13.5px;color:var(--text-muted);line-height:1.5;margin:0}
+.guarantee-value{font-size:22px;font-weight:700;color:var(--primary);line-height:1.1;margin-bottom:2px}
 
 /* ---------- Аттестат ---------- */
 .certificates{padding:80px 0}
@@ -443,7 +444,6 @@ section[id],#form{scroll-margin-top:var(--header-h)}
   .about p{font-size:14px}
   .about-stat{padding:16px}
   .about-stat-value{font-size:24px}
-  .guarantee-card h3{min-height:0}
   .scheme-wrapper{padding:20px;gap:20px;border-radius:16px}
   .scheme-svg{aspect-ratio:1/1}
   .scheme-room{font-size:11px}
