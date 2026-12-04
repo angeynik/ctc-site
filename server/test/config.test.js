@@ -9,3 +9,8 @@ test('ispmanager: SOCKET и INSTANCE_HOST важнее HOST', () => {
   assert.equal(c.port, 10001)
   assert.equal(loadConfig({}).host, '127.0.0.1')
 })
+
+test('права на сокет: по умолчанию 660, можно переопределить', () => {
+  assert.equal(loadConfig({}).socketMode, 0o660)
+  assert.equal(loadConfig({ SOCKET_MODE: '666' }).socketMode, 0o666)
+})

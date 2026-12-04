@@ -79,8 +79,11 @@ npm test               # node --test
    `STATIC_DIR=/var/www/<пользователь>/data/www/ctc-klimat.by`, токен, секрет webhook, id чата менеджеров.
    `HOST` и `PORT` можно не указывать — их задаёт панель.
 4. **Параметры запуска (Node.js):** «Указать команду вручную» →
-   `node /var/www/<пользователь>/data/ctc-server/app.cjs`. Переменные окружения в панели не нужны.
-   «Сохранить и перезапустить».
+   `node ../../ctc-server/app.cjs` — удобнее записать в `www/ctc-klimat.by/package.json` как
+   `"start": "node ../../ctc-server/app.cjs"` и выбрать `start` из списка. Переменные окружения в панели не нужны.
+   «Сохранить и перезапустить». Если pm2 запомнил старую команду: `/usr/lib/ispnodejs/bin/pm2 delete ctc-klimat.by`
+   и снова «Сохранить и перезапустить».
+   Права на сокет сервер выставляет сам (`660`, переменная `SOCKET_MODE`) — иначе nginx отвечает 502.
 5. Проверить `https://ctc-klimat.by/` и `https://ctc-klimat.by/api/health` (JSON).
    Логи: в панели (журналы проекта) или `~/.pm2/logs/ctc-klimat.by-out.log` / `-error.log`.
 

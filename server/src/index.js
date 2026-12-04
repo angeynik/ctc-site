@@ -1,4 +1,4 @@
-import { existsSync, unlinkSync } from 'node:fs'
+import { chmodSync, existsSync, unlinkSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { loadConfig } from './config.js'
 import { createStore } from './store.js'
@@ -38,6 +38,11 @@ const server = createApp({ config, store, notifier, rateLimiter, handleUpdate, l
 
 // На хостинге с Passenger аргументы listen() подменяются — приложение слушает сокет хостинга.
 function onListening() {
+  if (config.socket) {
+    // Веб-сервер (nginx, группа хостинга) подключается к сокету — ему нужно право записи.
+    // По умолчанию Node создаёт сокет с правами 755, и nginx отвечает 502.
+    try { chmodSync(config.socket, config.socketMode) } catch (e) { log.error('[http] chmod сокета:', e.message) }
+  }
   log.info(`[http] слушаю ${config.socket || `${config.host}:${config.port}`}`)
   if (config.staticDir) log.info('[http] раздаю сайт из', config.staticDir)
 }

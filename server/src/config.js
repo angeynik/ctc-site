@@ -10,6 +10,8 @@ export function loadConfig(env = process.env) {
   return {
     // ispmanager передаёт либо SOCKET (unix-сокет), либо PORT + INSTANCE_HOST — они важнее .env.
     socket: env.SOCKET || '',
+    // Права на файл сокета (восьмеричные). 660 — владелец и группа веб-сервера.
+    socketMode: Number.parseInt(env.SOCKET_MODE || '660', 8),
     host: env.INSTANCE_HOST || env.HOST || '127.0.0.1',
     port: int(env.PORT, 3010),
     trustProxy: env.TRUST_PROXY === '1',
