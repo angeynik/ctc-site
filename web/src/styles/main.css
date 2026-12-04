@@ -337,7 +337,6 @@ section[id],#form{scroll-margin-top:var(--header-h)}
 .footer-messenger:hover{background:rgba(255,255,255,.16);color:#fff}
 .footer-messenger svg{width:16px;height:16px}
 .footer-messenger.tg svg{color:#2aa9e8}
-.footer-messenger.vb svg{color:#9b8cf8}
 .footer-bottom{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.6);flex-wrap:wrap;gap:10px}
 .footer-bottom .link-button{color:rgba(255,255,255,.72);font-size:12px}
 
@@ -375,7 +374,6 @@ section[id],#form{scroll-margin-top:var(--header-h)}
 .messenger-btn{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--shadow-lg);transition:transform .3s;position:relative}
 .messenger-btn:hover{transform:scale(1.1)}
 .messenger-btn.tg{background:#0088cc}
-.messenger-btn.vb{background:#7360f2}
 .messenger-btn svg{width:24px;height:24px}
 .messenger-tooltip{position:absolute;right:60px;background:#1a2332;color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .messenger-btn:hover .messenger-tooltip,.messenger-btn:focus-visible .messenger-tooltip{opacity:1}

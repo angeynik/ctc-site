@@ -16,10 +16,6 @@ function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }) }
       <span class="messenger-tooltip">{{ company.messengers.telegram.label }}</span>
       <MessengerIcon name="telegram" />
     </a>
-    <a :href="company.messengers.viber.href" class="messenger-btn vb" :aria-label="`Viber ${company.messengers.viber.label}`">
-      <span class="messenger-tooltip">{{ company.messengers.viber.label }}</span>
-      <MessengerIcon name="viber" />
-    </a>
   </div>
   <button type="button" class="back-to-top" :class="{ visible: showTop }" aria-label="Наверх" :tabindex="showTop ? 0 : -1" @click="toTop">↑</button>
 </template>

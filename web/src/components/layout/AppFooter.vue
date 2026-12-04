@@ -27,11 +27,10 @@ const year = new Date().getFullYear()
             <a v-for="p in company.phones" :key="p.href" :href="p.href" class="footer-phone">{{ p.display }}</a>
           </div>
           <div class="footer-contact">
-            <h3>Email и мессенджеры</h3>
+            <h3>Email и Telegram</h3>
             <a :href="`mailto:${company.email}`">{{ company.email }}</a>
             <div class="footer-messengers">
               <a :href="company.messengers.telegram.href" target="_blank" rel="noopener" class="footer-messenger tg"><MessengerIcon name="telegram" />Telegram</a>
-              <a :href="company.messengers.viber.href" class="footer-messenger vb"><MessengerIcon name="viber" />Viber</a>
             </div>
           </div>
           <div class="footer-contact">

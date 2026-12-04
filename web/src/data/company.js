@@ -26,7 +26,6 @@ export const company = {
   ],
   messengers: {
     telegram: { href: 'https://t.me/ventlab_by', label: '@ventlab_by' },
-    viber: { href: 'viber://chat?number=%2B375296060784', label: '+375 (29) 606-07-84' },
   },
   bscaRegistry: 'https://bsca.by/ru/registry-testlab/view?id=4122',
 }
