@@ -185,7 +185,7 @@ async function submit() {
           <div class="form-group consent">
             <label class="consent-label">
               <input id="lead-consent" v-model="form.consent" type="checkbox" :aria-invalid="!!errors.consent" aria-describedby="lead-consent-err" @change="validateField('consent')">
-              <span>Я согласен(на) на обработку персональных данных в соответствии с <button type="button" class="link-button" @click="$emit('privacy')">Политикой обработки персональных данных</button></span>
+              <span>Даю согласие на обработку моих персональных данных для рассмотрения заявки, в том числе на их передачу через Telegram. С <button type="button" class="link-button" @click="$emit('privacy')">Политикой обработки персональных данных</button> и рисками такой передачи ознакомлен(а)</span>
             </label>
             <div id="lead-consent-err" class="form-error" aria-live="polite">{{ errors.consent }}</div>
           </div>
