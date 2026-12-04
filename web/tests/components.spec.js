@@ -82,6 +82,32 @@ describe('LeadFormSection', () => {
     expect(leadTopic.value).toBe('')
   })
 
+  it('отправляет заявку только с email, без телефона', async () => {
+    fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true, id: 'x' }) })
+    const w = mount(LeadFormSection)
+    await w.find('#lead-name').setValue('Анна')
+    await w.find('#lead-email').setValue('anna@mail.by')
+    await w.find('#lead-consent').setValue(true)
+    await w.find('form').trigger('submit')
+    await flushPromises()
+    expect(fetchMock).toHaveBeenCalledOnce()
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body).toMatchObject({ name: 'Анна', phone: '', email: 'anna@mail.by' })
+  })
+
+  it('без телефона и email просит указать хотя бы одно; ошибка снимается после ввода email', async () => {
+    const w = mount(LeadFormSection)
+    await w.find('#lead-name').setValue('Анна')
+    await w.find('#lead-consent').setValue(true)
+    await w.find('form').trigger('submit')
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(w.find('#lead-phone-err').text()).toBe('Укажите телефон или email')
+    expect(w.find('#lead-email-err').text()).toBe('Укажите телефон или email')
+    await w.find('#lead-email').setValue('anna@mail.by')
+    expect(w.find('#lead-phone-err').text()).toBe('')
+    expect(w.find('#lead-email-err').text()).toBe('')
+  })
+
   it('при ошибке сервера показывает контакты для связи', async () => {
     fetchMock.mockResolvedValue({ ok: false, status: 502, json: async () => ({ ok: false }) })
     const w = mount(LeadFormSection)

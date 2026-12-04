@@ -25,7 +25,7 @@ export const company = {
     { days: 'Сб–Вс', time: 'по договорённости' },
   ],
   messengers: {
-    telegram: { href: 'https://t.me/ventlab_by', label: '@ventlab_by' },
+    telegram: { href: 'https://t.me/ctcklimat', label: '@ctcklimat' },
     viber: { href: 'viber://chat?number=%2B375296060784', label: '+375 (29) 606-07-84' },
   },
   bscaRegistry: 'https://bsca.by/ru/registry-testlab/view?id=4122',

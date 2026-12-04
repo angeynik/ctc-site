@@ -56,8 +56,8 @@ export function leadMessage(lead) {
     '🆕 <b>Заявка с сайта</b>',
     '',
     `👤 ${escapeHtml(lead.name)}`,
-    `📞 ${escapeHtml(lead.phone)}`,
   ]
+  if (lead.phone) lines.push(`📞 ${escapeHtml(lead.phone)}`)
   if (lead.email) lines.push(`✉️ ${escapeHtml(lead.email)}`)
   if (lead.topic) lines.push(`📌 Тема: ${escapeHtml(lead.topic)}`)
   if (lead.message) lines.push('', `💬 ${escapeHtml(lead.message)}`)

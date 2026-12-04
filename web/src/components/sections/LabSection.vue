@@ -1,6 +1,7 @@
 <script setup>
 import { lab } from '@/data/content.js'
 import SectionHeader from '@/components/ui/SectionHeader.vue'
+import SpotIcon from '@/components/ui/SpotIcon.vue'
 </script>
 
 <template>
@@ -16,7 +17,7 @@ import SectionHeader from '@/components/ui/SectionHeader.vue'
             <li v-for="b in lab.benefits" :key="b">{{ b }}</li>
           </ul>
           <div class="lab-equipment">
-            <h4>🔧 Измерительное оборудование</h4>
+            <h4 class="lab-equipment-title"><SpotIcon class="lab-equipment-icon" name="lab" />Измерительное оборудование</h4>
             <p v-html="lab.equipment"></p>
           </div>
         </div>
@@ -24,7 +25,7 @@ import SectionHeader from '@/components/ui/SectionHeader.vue'
           <h3 class="lab-standards-title">Работаем по стандартам</h3>
           <ul class="lab-standards">
             <li v-for="s in lab.standards" :key="s.code" class="lab-standard">
-              <span class="lab-standard-icon" aria-hidden="true">{{ s.icon }}</span>
+              <SpotIcon class="lab-standard-icon" :name="s.icon" />
               <span><strong>{{ s.code }}</strong><br><span class="lab-standard-desc">{{ s.title }}</span></span>
             </li>
           </ul>

@@ -24,14 +24,17 @@ export function validateLead(body, { minFillMs = 0 } = {}) {
   }
   const errors = {}
   const name = str(body.name, 100)
-  const phone = normalizePhone(typeof body.phone === 'string' ? body.phone : '')
+  const rawPhone = typeof body.phone === 'string' ? body.phone.trim() : ''
+  const phone = rawPhone ? normalizePhone(rawPhone) : ''
   const email = str(body.email, 254)
   const message = str(body.message, 2000)
   const topic = str(body.topic, 200)
 
   if (!name || name.length < 2) errors.name = 'required'
-  if (!phone) errors.phone = 'invalid'
+  // Телефон и email по отдельности необязательны, но нужен хотя бы один способ связи.
+  if (rawPhone && !phone) errors.phone = 'invalid'
   if (email === null || (email && !EMAIL_RE.test(email))) errors.email = 'invalid'
+  if (!rawPhone && !email && !errors.email) errors.contact = 'phone_or_email_required'
   if (message === null) errors.message = 'too_long'
   if (topic === null) errors.topic = 'too_long'
   if (body.consent !== true) errors.consent = 'required'

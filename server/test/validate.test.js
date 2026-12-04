@@ -34,3 +34,20 @@ test('вырезает управляющие символы', () => {
   const r = validateLead({ ...good, name: 'Ив\u0000ан' })
   assert.equal(r.lead.name, 'Иван')
 })
+
+test('достаточно email без телефона и телефона без email', () => {
+  const byEmail = validateLead({ ...good, phone: '', email: 'ivan@mail.by' })
+  assert.equal(byEmail.ok, true)
+  assert.equal(byEmail.lead.phone, '')
+  assert.equal(byEmail.lead.email, 'ivan@mail.by')
+  const byPhone = validateLead({ ...good, email: '' })
+  assert.equal(byPhone.ok, true)
+})
+
+test('без телефона и email — ошибка contact', () => {
+  const r = validateLead({ ...good, phone: '', email: '' })
+  assert.equal(r.ok, false)
+  assert.deepEqual(Object.keys(r.errors), ['contact'])
+  // неверный email без телефона — ошибка именно email, а не contact
+  assert.deepEqual(Object.keys(validateLead({ ...good, phone: '', email: 'bad@' }).errors), ['email'])
+})

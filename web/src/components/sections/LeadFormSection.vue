@@ -13,10 +13,12 @@ const errors = reactive({ name: '', phone: '', email: '', consent: '' })
 const touched = reactive({ name: false, phone: false, email: false })
 const status = ref('idle') // idle | sending | success | error
 const serverError = ref('')
+const submitTried = ref(false)
 let mountedAt = 0
 onMounted(() => { mountedAt = Date.now() })
 
 const placeholder = computed(() => COUNTRIES[form.country].placeholder)
+const CONTACT_REQUIRED = 'Укажите телефон или email'
 
 function validateField(field) {
   switch (field) {
@@ -24,11 +26,23 @@ function validateField(field) {
       errors.name = validateName(form.name) ? '' : 'Введите имя (от 2 символов)'
       break
     case 'phone':
-      errors.phone = normalizePhone(form.phone, form.country) ? '' : `Проверьте номер. Пример: ${placeholder.value}`
+      errors.phone = !form.phone.trim() || normalizePhone(form.phone, form.country) ? '' : `Проверьте номер. Пример: ${placeholder.value}`
       break
     case 'email':
       errors.email = !form.email.trim() || validateEmail(form.email) ? '' : 'Проверьте email. Пример: name@mail.by'
       break
+    case 'contact': {
+      // Телефон и email по отдельности необязательны, но нужен хотя бы один.
+      const missing = !form.phone.trim() && !form.email.trim()
+      if (missing) {
+        errors.phone = CONTACT_REQUIRED
+        errors.email = CONTACT_REQUIRED
+        return false
+      }
+      if (errors.phone === CONTACT_REQUIRED) errors.phone = ''
+      if (errors.email === CONTACT_REQUIRED) errors.email = ''
+      return true
+    }
     case 'consent':
       errors.consent = form.consent ? '' : 'Нужно согласие на обработку персональных данных'
       break
@@ -36,10 +50,19 @@ function validateField(field) {
   return !errors[field]
 }
 
+// Повторная проверка пары «телефон/email» после того, как пользователь уже пытался отправить форму.
+function revalidateContacts() {
+  if (!submitTried.value) return
+  validateField('phone')
+  validateField('email')
+  validateField('contact')
+}
+
 function onBlur(field) {
   touched[field] = true
   if (field === 'phone' && form.phone) form.phone = formatPhone(form.phone, form.country)
   validateField(field)
+  if (field === 'phone' || field === 'email') revalidateContacts()
 }
 
 function onPhoneInput(e) {
@@ -50,6 +73,7 @@ function onPhoneInput(e) {
     form.phone = e.target.value
   }
   if (touched.phone) validateField('phone')
+  revalidateContacts()
 }
 
 function onCountryChange() {
@@ -61,7 +85,8 @@ function clearTopic() { leadTopic.value = '' }
 
 async function submit() {
   serverError.value = ''
-  const ok = ['name', 'phone', 'email', 'consent'].map(validateField).every(Boolean)
+  submitTried.value = true
+  const ok = ['name', 'phone', 'email', 'contact', 'consent'].map(validateField).every(Boolean)
   Object.assign(touched, { name: true, phone: true, email: true })
   if (!ok) {
     const first = ['name', 'phone', 'email', 'consent'].find((f) => errors[f])
@@ -72,7 +97,7 @@ async function submit() {
   try {
     await sendLead({
       name: form.name.trim(),
-      phone: normalizePhone(form.phone, form.country),
+      phone: form.phone.trim() ? normalizePhone(form.phone, form.country) : '',
       email: form.email.trim(),
       message: form.message.trim(),
       topic: leadTopic.value,
@@ -83,6 +108,7 @@ async function submit() {
     status.value = 'success'
     Object.assign(form, { name: '', phone: '', email: '', message: '', consent: false, website: '' })
     Object.assign(touched, { name: false, phone: false, email: false })
+    submitTried.value = false
     leadTopic.value = ''
   } catch (err) {
     status.value = 'error'
@@ -126,8 +152,10 @@ async function submit() {
             <div id="lead-name-err" class="form-error" aria-live="polite">{{ errors.name }}</div>
           </div>
 
+          <p class="form-hint">Телефон или email — заполните хотя бы одно</p>
+
           <div class="form-group">
-            <label for="lead-phone">Номер телефона *</label>
+            <label for="lead-phone">Номер телефона</label>
             <div class="phone-row">
               <select v-model="form.country" class="country-select" aria-label="Страна номера" @change="onCountryChange">
                 <option v-for="(c, code) in COUNTRIES" :key="code" :value="code">{{ c.label }}</option>
@@ -138,8 +166,8 @@ async function submit() {
           </div>
 
           <div class="form-group">
-            <label for="lead-email">Email (необязательно)</label>
-            <input id="lead-email" v-model="form.email" type="email" name="email" autocomplete="email" maxlength="254" placeholder="example@mail.by" :class="{ error: errors.email }" :aria-invalid="!!errors.email" aria-describedby="lead-email-err" @blur="onBlur('email')" @input="touched.email && validateField('email')">
+            <label for="lead-email">Email</label>
+            <input id="lead-email" v-model="form.email" type="email" name="email" autocomplete="email" maxlength="254" placeholder="example@mail.by" :class="{ error: errors.email }" :aria-invalid="!!errors.email" aria-describedby="lead-email-err" @blur="onBlur('email')" @input="touched.email && validateField('email'); revalidateContacts()">
             <div id="lead-email-err" class="form-error" aria-live="polite">{{ errors.email }}</div>
           </div>
 

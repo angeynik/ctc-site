@@ -26,6 +26,12 @@ test('сообщение о заявке экранирует HTML', () => {
   assert.equal(escapeHtml('a<b>&'), 'a&lt;b&gt;&amp;')
 })
 
+test('сообщение о заявке без телефона показывает email', () => {
+  const text = leadMessage({ id: 'abcdef1234', createdAt: '2026-12-04T09:00:00Z', name: 'Анна', phone: '', email: 'anna@mail.by', topic: '', message: '' })
+  assert.doesNotMatch(text, /📞/)
+  assert.match(text, /✉️ anna@mail\.by/)
+})
+
 test('приветствие обращается по имени и экранирует его', () => {
   assert.match(greeting('Аня'), /^Здравствуйте, Аня!/)
   assert.match(greeting('<x>'), /&lt;x&gt;/)
